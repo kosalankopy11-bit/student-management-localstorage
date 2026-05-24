@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Management System</h1>
+        
+        <!-- Search and Action Bar -->
+        <div class="action-bar">
+            <input type="text" id="searchBar" placeholder="Search by ID, Name, or Course...">
+            <button id="clearAllBtn" class="btn-danger">Clear All Records</button>
+        </div>
+
+        <div class="main-layout">
+            <!-- Student Form -->
+            <div class="form-container">
+                <h2 id="formTitle">Add New Student</h2>
+                <form id="studentForm">
+                    <!-- Hidden field to track if we are editing -->
+                    <input type="hidden" id="isEditing" value="false">
+
+                    <div class="form-group">
+                        <label for="studentId">Student ID *</label>
+                        <input type="text" id="studentId" required placeholder="e.g., STU101">
+                    </div>
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" required min="1" max="120" placeholder="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Course *</label>
+                        <input type="text" id="course" required placeholder="Web Development">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number *</label>
+                        <input type="tel" id="contactNumber" required placeholder="123-456-7890">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <textarea id="address" required rows="3" placeholder="123 Main St..."></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn-primary">Save Student</button>
+                    <button type="button" id="cancelBtn" class="btn-secondary hidden">Cancel Edit</button>
+                </form>
+            </div>
+
+            <!-- Student Data Display -->
+            <div class="table-container">
+                <h2>Student Records</h2>
+                <div class="responsive-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Contact</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Dynamic Rows Inject Here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noRecords" class="hidden text-center">No student records found.</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
